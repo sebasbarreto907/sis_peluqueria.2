@@ -1,0 +1,28 @@
+import { Injectable } from '@nestjs/common';
+import { CreateAppointmentDto } from './dto/create-appointment.dto.js';
+import { UpdateAppointmentDto } from './dto/update-appointment.dto.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+
+@Injectable()
+export class AppointmentsService {
+  create(createAppointmentDto: CreateAppointmentDto) {
+    return 'This action adds a new appointment';
+  }
+    constructor(private readonly prisma: PrismaService) {}
+
+  findAll() {
+    return `This action returns all appointments`;
+  }
+
+  findOne(id: number) {
+    return `This action returns a #${id} appointment`;
+  }
+
+  update(id: number, updateAppointmentDto: UpdateAppointmentDto) {
+    return `This action updates a #${id} appointment`;
+  }
+
+  remove(id: number) {
+    return `This action removes a #${id} appointment`;
+  }
+}
